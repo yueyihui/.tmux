@@ -435,7 +435,7 @@ unbind -n C-l
 
 # function-key snippets: keys and texts live in ~/.tmux/fkeys (not in git),
 # one "<key> <text>" per line; outside vim, <key> types <text>,
-# inside vim, <key> is passed through (see _fkeys below)
+# inside vim/vi/view/vimdiff, <key> is passed through (see _fkeys below)
 run 'cut -c3- "$TMUX_CONF_LOCAL" | sh -s _fkeys'
 
 # sessions / splits
@@ -466,8 +466,6 @@ unbind Tab
 bind -n BTab last-window
 bind e run-shell "~/.tmux/scripts/resize-adaptable.sh -l main-horizontal -p 50"
 
-unbind F
-
 # copy mode
 bind -T copy-mode-vi y send-keys -X copy-pipe "xclip -in -selection clipboard" #!important
 bind -T copy-mode-vi C-c send-keys -X copy-pipe-and-cancel "xclip -in -selection clipboard" #!important
@@ -487,7 +485,6 @@ unbind-key -n TripleClick1Pane
 
 # buffers
 unbind b
-bind p paste-buffer
 
 
 # -- tpm -----------------------------------------------------------------------
@@ -568,7 +565,7 @@ set -g @plugin 'tmux-plugins/tmux-open'
 #   [ -r "$f" ] || return 0
 #   grep -v -e '^[[:space:]]*#' -e '^[[:space:]]*$' "$f" | while read -r k s; do
 #     tmux set -g "@fkey_$k" "$s" \; \
-#       bind-key -n "$k" if-shell -F '#{==:#{pane_current_command},vim}' \
+#       bind-key -n "$k" if-shell -F '#{m/r:^(vim?|view|vimdiff)$,#{pane_current_command}}' \
 #         "send-keys $k" \
 #         "run -C 'send-keys -l \"#{q:@fkey_$k}\"'"
 #   done

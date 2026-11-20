@@ -1,3 +1,4 @@
+#!/bin/sh
 window_panes=$(tmux display -p '#{window_panes}')
 a=$(expr $window_panes \% 2)
 if [ $window_panes -eq 1 ]; then
